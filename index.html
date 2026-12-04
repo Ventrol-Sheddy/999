@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Trade Platform</title>
+    <link rel="stylesheet" href="index.css">
+    <!-- Chart.js for Rising and Falling Business Analytics -->
+</head>
+<body>
+
+    <!-- 1. SIGN IN SCREEN -->
+    <div id="login-screen" class="screen active">
+        <div class="card">
+            <h2>User Sign In</h2>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="handleSignIn()">Sign In</button>
+        </div>
+    </div>
+
+    <!-- 2. MAIN HUB (Pop up after sign in) -->
+    <div id="main-hub-screen" class="screen">
+        <div class="hub-header">
+            <h2>Welcome to the Trading Hub</h2>
+            <button onclick="logout()">Log Out</button>
+        </div>
+        <div class="hub-container">
+            <button class="hub-btn" onclick="showScreen('buyer-portal')">Go to Buyer Website</button>
+            <button class="hub-btn" onclick="showScreen('seller-portal')">Go to Seller Website</button>
+        </div>
+    </div>
+
+    <!-- 3. BUYER WEBSITE -->
+    <div id="buyer-portal" class="screen">
+        <div class="nav">
+            <h2>Buyer Dashboard</h2>
+            <button onclick="showScreen('main-hub-screen')">Back to Hub</button>
+        </div>
+        <h3>Available Items</h3>
+        <div id="buyer-items-container" class="grid-container"></div>
+    </div>
+
+    <!-- 4. SELLER WEBSITE -->
+    <div id="seller-portal" class="screen">
+        <div class="nav">
+            <h2>Seller Dashboard</h2>
+            <button onclick="showScreen('main-hub-screen')">Back to Hub</button>
+        </div>
+        
+        <div class="seller-layout">
+            <!-- Add Item Form -->
+            <div class="card">
+                <h3>Post a New Item</h3>
+                <input type="text" id="item-name" placeholder="Item Name">
+                <input type="number" id="item-price" placeholder="Price (KES)">
+                <input type="text" id="seller-details" placeholder="Your Details (Shop/Phone)">
+                <button onclick="postItem()">Post Item</button>
+            </div>
+            
+            <!-- Business Analytics -->
+            <div class="card analytics-card">
+                <h3>Business Growth (Rising & Falling)</h3>
+                <canvas id="businessChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. SECURITY PASSWORD POPUP FOR SELLER -->
+    <div id="seller-password-popup" class="modal">
+        <div class="modal-content">
+            <h3>Secret Access Password</h3>
+            <p>Save this password to access your dedicated selling page and prevent theft:</p>
+            <div id="generated-password" class="highlight-text"></div>
+            <button onclick="closeModal('seller-password-popup')">I have saved it</button>
+        </div>
+    </div>
+
+    <!-- 6. BUYER PAYMENT SCREEN POPUP -->
+    <div id="payment-popup" class="modal">
+        <div class="modal-content">
+            <h3>Lipa Na M-Pesa Checkout</h3>
+            <p id="payment-item-name"></p>
+            <p>Amount to pay: <span id="payment-amount" class="highlight-text"></span></p>
+            
+            <div id="insufficient-warning" class="error-text" style="display: none;">Insufficient Balance! Check amount.</div>
+
+            <input type="tel" id="mpesa-phone" placeholder="Phone Number (e.g., 254712345678)" pattern="254[0-9]{9}">
+            <input type="password" id="mpesa-pin" placeholder="Enter 4-Digit M-Pesa PIN">
+            
+            <div class="modal-actions">
+                <button onclick="processOrder()" class="btn-success">Order & Pay</button>
+                <button onclick="closeModal('payment-popup')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. ORDER SUCCESS POPUP -->
+    <div id="success-popup" class="modal">
+        <div class="modal-content success-icon">
+            <h2>✔ Order Successful!</h2>
+            <p>Your order has been placed and payment is processing.</p>
+            <h3>Pickup Location:</h3>
+            <p id="pickup-location" class="highlight-text"></p>
+            <button onclick="closeModal('success-popup'); showScreen('buyer-portal')">Done</button>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
